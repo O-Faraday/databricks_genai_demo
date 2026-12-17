@@ -9,7 +9,7 @@
 # MAGIC Run this notebook ONCE before starting the pipeline.
 # MAGIC
 # MAGIC What it does:
-# MAGIC - Writes 5 new orders (including one "awaiting" + missing order_date) as a CSV file to /Volumes/demo/demo/raw_data/
+# MAGIC - Writes 5 new orders (including one "awaiting" + missing order_date) as a CSV file to /Volumes/databricks_genai/demo/raw_data/
 # MAGIC
 # MAGIC Re-run it any time you want to simulate a new set of orders arriving in the Volume.
 

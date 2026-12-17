@@ -33,5 +33,5 @@ retriever_config:
     document_source: source_name
     primary_key: id
     raw_text: content
-  source_table: demo.demo.pdf_document_raw
-  vector_search_index: demo.demo.pdf_document_raw_vs_index
+  source_table: databricks_genai.demo.pdf_document_raw
+  vector_search_index: databricks_genai.demo.pdf_document_raw_vs_index
