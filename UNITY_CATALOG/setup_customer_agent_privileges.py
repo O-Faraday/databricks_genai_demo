@@ -2,7 +2,7 @@
 # MAGIC %md
 # MAGIC # Customer Agent - Service Principal Setup
 # MAGIC
-# MAGIC This notebook sets up privileges on catalog `demo` and schema `demo`:
+# MAGIC This notebook sets up privileges on catalog `databricks_genai` and schema `demo`:
 # MAGIC    - READ access to tables ending with "feature"
 # MAGIC    - EXECUTE access to functions (for model inference)
 # MAGIC
@@ -32,7 +32,7 @@ sp_display_name = "sp_cust_agent"
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC Load the catalog 'demo' and schema 'demo' of the project UC.
+# MAGIC Load the catalog 'databricks_genai' and schema 'demo' of the project UC.
 
 # COMMAND ----------
 
@@ -45,7 +45,7 @@ sp_display_name = "sp_cust_agent"
 
 # COMMAND ----------
 
-# Grant USE CATALOG privilege on demo catalog
+# Grant USE CATALOG privilege on databricks_genai catalog
 spark.sql(f"GRANT USE CATALOG ON CATALOG {catalog} TO `{group_name}`")
 print(f"Granted USE CATALOG on {catalog} to {group_name}")
 
@@ -69,7 +69,7 @@ for privilege in privileges:
 
 # COMMAND ----------
 
-# Get all tables in demo.demo schema
+# Get all tables in databricks_genai.demo schema
 tables_df = spark.sql(f"SHOW TABLES IN `{catalog}`.`{schema}`")
 display(tables_df)
 
@@ -96,7 +96,7 @@ print()
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## 4- Grant EXECUTE on All Functions in demo.demo
+# MAGIC ## 4- Grant EXECUTE on All Functions in databricks_genai.demo
 
 # COMMAND ----------
 
