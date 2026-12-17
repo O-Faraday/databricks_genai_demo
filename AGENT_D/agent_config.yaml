@@ -2,7 +2,7 @@ config_version_name: meta_version
 input_example:
 - content: What's the status of order 1005?
   role: user
-llm_endpoint_name: claude_45
+llm_endpoint_name: claude_sonnet_55
 max_history_messages: 5
 retriever_config: null
 system_prompt: "You are an expert customer support agent with access to tools and\

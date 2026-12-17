@@ -1,5 +1,5 @@
 databricks_resources:
-  llm_endpoint_name: claude_45
+  llm_endpoint_name: claude_sonnet_55
   vector_search_endpoint_name: pdf_document_vs_endpoint
 input_example:
   messages:
