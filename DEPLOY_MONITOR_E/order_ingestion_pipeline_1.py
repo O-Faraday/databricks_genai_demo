@@ -1,20 +1,20 @@
 # =============================================================================
 # Lakeflow Spark Declarative Pipeline — Order Ingestion with Auto Loader
-# Target: demo.demo.order_features  (existing Delta table, CDF enabled)
+# Target: databricks_genai.demo.order_features  (existing Delta table, CDF enabled)
 # =============================================================================
 # Pipeline flow:
 #
-#   /Volumes/demo/demo/raw_orders/  (CSV files)
+#   /Volumes/databricks_genai/demo/raw_orders/  (CSV files)
 #     └─► BRONZE  : bronze_orders_raw         @dp.table  (streaming, Auto Loader)
 #           └─► SILVER  : silver_orders_enriched   @dp.table  (streaming)
-#                 ├─► SINK    : demo.demo.order_features   dp.create_sink
+#                 ├─► SINK    : databricks_genai.demo.order_features   dp.create_sink
 #                 │             + @dp.append_flow
 #                 └─► MV      : mv_order_status_summary    @dp.materialized_view
 #
 # Prerequisites:
 #   1. Run generate_source_orders_0.py to create the Volume raw_orders and land the CSV.
-#   2. demo.demo.orders_feature exists with CDF enabled.
-#   3. Pipeline default catalog = demo, default schema = demo.
+#   2. databricks_genai.demo.orders_feature exists with CDF enabled.
+#   3. Pipeline default catalog = databricks_genai, default schema = demo.
 # =============================================================================
 
 from pyspark import pipelines as dp
@@ -24,7 +24,7 @@ from pyspark.sql.types import (
     StructType, StructField,
     IntegerType, StringType, DoubleType
 )
-catalog="demo"
+catalog="databricks_genai"
 schema="demo"
 # Volume path where the setup notebook lands CSV files
 VOLUME_PATH = f"/Volumes/{catalog}/{schema}/raw_orders/"
@@ -51,7 +51,7 @@ _SOURCE_SCHEMA = StructType([
 # =============================================================================
 
 @dp.table(
-    comment="Bronze: incremental CSV ingestion from /Volumes/demo/demo/raw_orders/ "
+    comment="Bronze: incremental CSV ingestion from /Volumes/databricks_genai/demo/raw_orders/ "
             "via Auto Loader. Raw data, no transformation. "
             "Each file is processed exactly once.",
     table_properties={"quality": "bronze"}
@@ -100,7 +100,7 @@ def silver_orders_enriched():
 
 
 # =============================================================================
-# SINK — Register demo.demo.orders_feature as an external Delta sink
+# SINK — Register databricks_genai.demo.orders_feature as an external Delta sink
 #
 # The pipeline does NOT own this table. Full refreshes do not clear it.
 # All appends are tracked via CDF on the target table.
@@ -109,12 +109,12 @@ def silver_orders_enriched():
 dp.create_sink(
     "order_features_sink",
     "delta",
-    {"tableName": f"demo.demo.orders_feature"}
+    {"tableName": f"databricks_genai.demo.orders_feature"}
 )
 
 
 # =============================================================================
-# APPEND FLOW — Stream silver records into demo.demo.orders_feature
+# APPEND FLOW — Stream silver records into databricks_genai.demo.orders_feature
 #
 # Because bronze and silver are now proper streaming tables (Auto Loader),
 # once=True is no longer needed: the pipeline naturally processes only
@@ -124,14 +124,14 @@ dp.create_sink(
 @dp.append_flow(
     target="order_features_sink",
     name="append_new_orders",
-    comment="Stream enriched silver records into demo.demo.orders_feature. "
+    comment="Stream enriched silver records into databricks_genai.demo.orders_feature. "
             "New files in the Volume are picked up automatically on each pipeline run."
 )
 def append_new_orders():
     """
     Reads silver_orders_enriched as a stream and appends to the sink.
     Each order — including any row with status 'returned' or a backfilled
-    order_date — is written once to demo.demo.orders_feature.
+    order_date — is written once to databricks_genai.demo.orders_feature.
     """
     return spark.readStream.table("silver_orders_enriched")
 
