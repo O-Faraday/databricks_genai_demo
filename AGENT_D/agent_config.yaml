@@ -2,7 +2,7 @@ config_version_name: meta_version
 input_example:
 - content: What's the status of order 1005?
   role: user
-llm_endpoint_name: claude_45
+llm_endpoint_name: claude_sonnet_55
 max_history_messages: 5
 retriever_config: null
 system_prompt: "You are an expert customer support agent with access to tools and\
@@ -18,16 +18,16 @@ system_prompt: "You are an expert customer support agent with access to tools an
   \ language that non-technical stakeholders can understand.Now, help the customer\
   \ with their request!"
 uc_tool_names:
-- demo.demo.calculate_shipping
-- demo.demo.check_order_status
-- demo.demo.get_product_details
-- demo.demo.check_return_eligibility
-- demo.demo.check_product_stock
-- demo.demo.get_customer_orders
-- demo.demo.get_customer_tier_benefits
+- databricks_genai.demo.calculate_shipping
+- databricks_genai.demo.check_order_status
+- databricks_genai.demo.get_product_details
+- databricks_genai.demo.check_return_eligibility
+- databricks_genai.demo.check_product_stock
+- databricks_genai.demo.get_customer_orders
+- databricks_genai.demo.get_customer_tier_benefits
 vector_search_infos:
   description: Retrieves information about the firm return_policy, technical QA, shipping
     guide or product catalog.
   endpoint_name: pdf_document_endpoint
-  index_name: demo.demo.pdf_document_raw_vs_index
+  index_name: databricks_genai.demo.pdf_document_raw_vs_index
   num_results: 5
